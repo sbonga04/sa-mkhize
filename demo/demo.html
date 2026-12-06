@@ -1,0 +1,1310 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Mkhize | Mr SA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1f0c0c; --panel:#161213; --ink:#f2f2f2; --mute:#a0a0a8;
+  --red:#e63946; --amber:#ffb400; --green:#3ddc84; --line:rgba(255,255,255,.1);
+  --weave:rgba(230,57,70,.07); --dial:#0c0b0b;
+  --head:'Rajdhani',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+[data-theme="light"]{
+  --bg:#d5d5ce; --panel:#e3e3dd; --ink:#0d0d0d; --mute:#46484b;
+  --red:#e63946; --amber:#ffd400; --line:rgba(0,0,0,.16);
+  --weave:rgba(0,0,0,.09); --dial:#121010;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--mono); line-height:1.7;
+  background-image:repeating-linear-gradient(45deg,var(--weave) 0 1px,transparent 1px 4px),
+                   repeating-linear-gradient(-45deg,var(--weave) 0 1px,transparent 1px 4px);
+  transition:background-color .4s,color .4s;
+}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+a{color:inherit}
+#bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:30;background:linear-gradient(90deg,var(--red),var(--amber));
+  transform-origin:left;transform:scaleX(var(--p,0))}
+ 
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0b0b0c;border-bottom:1px solid #222;color:#eee;
+  display:flex;align-items:center;gap:1.5rem;padding:.9rem 2rem}
+.logo{font:700 1.4rem var(--head);letter-spacing:.12em;text-decoration:none}
+.logo i{color:var(--red);font-style:normal}
+.rocker{width:72px;height:32px;border-radius:6px;border:1px solid #333;background:#17171a;padding:3px;cursor:pointer;position:relative;color:#eee}
+.rocker span{position:absolute;top:3px;left:3px;width:32px;height:24px;border-radius:4px;background:#2a2a2e;
+  display:grid;place-items:center;transition:transform .25s cubic-bezier(.5,1.6,.5,1);font-size:14px}
+[data-theme="light"] .rocker span{transform:translateX(33px);background:var(--amber)}
+nav ul{margin-left:auto;display:flex;gap:2rem;list-style:none}
+nav ul a{font-size:.78rem;letter-spacing:.2em;text-decoration:none;text-transform:uppercase;color:#bbb;position:relative;padding:.3rem 0}
+nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav ul a:hover{color:#fff}nav ul a:hover::after{transform:scaleX(1)}
+ 
+section{max-width:1100px;margin:auto;padding:6rem 2rem}
+h2{font:700 clamp(1.8rem,4vw,2.6rem) var(--head);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2rem;
+  display:flex;align-items:center;gap:1rem}
+h2::after{content:"";flex:1;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 18px,#111 18px 36px);opacity:.9;max-width:160px}
+ 
+/* hero */
+#hero{min-height:calc(100svh - 64px);display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.tag{display:inline-block;border-left:3px solid var(--red);background:var(--panel);padding:.35rem .9rem;font-size:.72rem;letter-spacing:.2em;color:var(--mute);margin-bottom:1.6rem}
+.tag b{color:var(--amber)}
+h1{font:700 clamp(2.4rem,6.2vw,4.4rem)/1.05 var(--head);text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);display:block}
+.lede{margin:1.6rem 0;color:var(--mute);max-width:46ch;font-size:.95rem}
+.meta{display:flex;gap:2rem;border-top:1px solid var(--line);padding-top:1.4rem;margin-bottom:2rem}
+.meta small{display:block;font-size:.65rem;letter-spacing:.22em;color:var(--mute)}
+.meta strong{font:700 1.3rem var(--head);text-transform:uppercase;display:inline-block;min-width:6.5ch}
+.swap{animation:swap .45s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:700 .9rem var(--head);letter-spacing:.14em;
+  text-transform:uppercase;padding:1rem 2.2rem;box-shadow:0 5px 0 #8c1f29,0 12px 28px rgba(230,57,70,.3);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 2px 0 #8c1f29,0 6px 16px rgba(230,57,70,.3)}
+ 
+/* gauge */
+.gauge{justify-self:center;width:min(100%,400px);text-align:center;cursor:pointer;user-select:none;touch-action:none}
+.gauge svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.gauge small{display:block;margin-top:.8rem;font-size:.68rem;letter-spacing:.2em;color:var(--mute)}
+.face{fill:var(--dial);stroke:#2a2626;stroke-width:14}
+.tick{stroke:#8a8a90;stroke-width:2}.tick.big{stroke:#d8d8dc;stroke-width:3}.tick.red{stroke:var(--red)}
+.redzone{fill:none;stroke:var(--red);stroke-width:5;opacity:.85}
+.num{fill:#ddd;font:500 15px var(--mono);text-anchor:middle;dominant-baseline:middle}.num.red{fill:var(--red)}
+#needle line{stroke:var(--amber);stroke-width:4;stroke-linecap:round}
+#needle circle{fill:var(--dial);stroke:var(--amber);stroke-width:5}
+#rd{fill:var(--amber);font:700 54px var(--head);text-anchor:middle}
+.unit{fill:#888;font:400 11px var(--mono);letter-spacing:.2em;text-anchor:middle}
+ 
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;color:var(--mute)}
+.about p:first-child{color:var(--ink);font-size:1.05rem}
+ 
+/* skills: shift-light strips */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.skill{background:var(--panel);border:1px solid var(--line);padding:1.3rem 1.4rem}
+.skill h3{font:700 1.2rem var(--head);text-transform:uppercase;letter-spacing:.06em}
+.skill p{font-size:.72rem;color:var(--mute);margin-bottom:.9rem}
+.lights{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.lights i{height:10px;border-radius:2px;background:var(--line);transition:background .12s,box-shadow .12s}
+.lights i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+.channel-text .label { font-size: 10px; letter-spacing: 1.5px; color: var(--text-dim); text-transform: uppercase; }
+.channel-text .value { font-size: 13.5px; color: var(--text-light); margin-top: 2px; }
+
+/* projects */
+
+  .projects {
+    padding: 80px 48px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .projects-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--racing-red);
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  .projects-tag span { color: var(--gauge-amber); }
+
+  h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 48px;
+  }
+  h2 .highlight { color: var(--racing-red); }
+
+  .showroom {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .car-card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .trim-badge {
+    position: absolute;
+    top: 0;
+    right: 24px;
+    background: var(--racing-red);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 0 0 4px 4px;
+    text-transform: uppercase;
+  }
+  .trim-badge.proto { background: var(--aluminum-dim); }
+
+  .car-header {
+    padding: 32px 28px 20px;
+    border-bottom: 1px dashed rgba(177, 15, 15, 0.12);
+  }
+
+  .model-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .model-tagline {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .car-body {
+    padding: 24px 28px 28px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .spec-list { flex: 1; min-width: 200px; }
+  .spec-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .spec-item .k { color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+  .spec-item .v { color: var(--gauge-amber); text-align: right; }
+
+  /* Odometer */
+  .odo-block { text-align: center; flex-shrink: 0; }
+  .odometer {
+    display: flex;
+    background: #1a1c1e;
+    border: 2px solid #a57127;
+    border-radius: 4px;
+    padding: 8px 6px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .odo-digit {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--gauge-amber);
+    background: #14161a;
+    width: 22px;
+    text-align: center;
+    margin: 0 1.5px;
+    border-radius: 2px;
+    text-shadow: 0 0 6px rgba(255,183,3,0.5);
+  }
+  .odo-label {
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .car-footer {
+    display: flex;
+    gap: 10px;
+    padding: 0 28px 28px;
+  }
+  .btn {
+    flex: 1;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 11px 0;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn.primary { background: var(--racing-red); color: #fff; border: none; }
+  .btn.primary:hover { background: #d12c39; }
+  .btn.secondary { background: transparent; color: var(--text-light); border: 1px solid rgba(255,255,255,0.15); }
+  .btn.secondary:hover { border-color: var(--gauge-amber); color: var(--gauge-amber); }
+
+  /* Empty garage bay */
+  .garage-bay {
+    border: 2px dashed rgba(255,255,255,0.12);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 50px 20px;
+    color: var(--text-dim);
+    grid-column: span 2;
+  }
+  .garage-bay .bay-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .garage-bay .bay-sub { font-size: 11px; }
+
+  @media (max-width: 800px) {
+    .showroom { grid-template-columns: 1fr; }
+    .garage-bay { grid-column: span 1; }
+    .projects { padding: 56px 24px 70px; }
+    h2 { font-size: 30px; }
+    .nav-links { display: none; }
+  }
+    /* ===== Day/Night mode additions ===== */
+[data-theme="light"] {
+  --carbon: #d5d8db;
+  --panel: #c4c8cc;
+  --aluminum: #111111;
+  --aluminum-dim: #444444;
+  --text-light: #111111;
+  --text-dim: #444444;
+  --racing-red: #ffd400;
+}
+
+body { transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease; }
+
+[data-theme="light"] body {
+  color: var(--text-light);
+  background-color: var(--carbon);
+  background-image: none;
+}
+
+/* kerb strip: flat yellow/black blocks */
+[data-theme="light"] .redline-strip {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #ffd400 0 28px, #111 28px 56px);
+}
+
+/* nav stays black, so its text must go light */
+[data-theme="light"] .logo { color: #ffd400; }
+[data-theme="light"] .nav-links a { color: #c9cdd1; }
+[data-theme="light"] .nav-links a:hover { color: #ffd400; }
+
+/* name on a yellow highlighter strip */
+[data-theme="light"] h1 .highlight,
+[data-theme="light"] h2 .highlight {
+  background: #ffd400;
+  color: #111;
+  padding: 0 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* badges */
+[data-theme="light"] .vin-plate,
+[data-theme="light"] .projects-tag {
+  border-color: rgba(0,0,0,0.2);
+  border-left-color: #111;
+}
+[data-theme="light"] .vin-plate span,
+[data-theme="light"] .projects-tag span { color: #111; font-weight: 700; }
+
+[data-theme="light"] .spec-row { border-top-color: rgba(0,0,0,0.2); }
+
+
+/* CTA */
+[data-theme="light"] .cta {
+  background: #111;
+  color: #ffd400;
+  box-shadow: 0 4px 0 #000, 0 8px 20px rgba(0,0,0,0.25);
+}
+[data-theme="light"] body {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.22) 0px, rgba(255,255,255,0.35) 2px, transparent 2px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(255,212,0,0.28) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 4px);
+  background-size: 6px 6px;
+}
+[data-theme="light"] .cta:active { box-shadow: 0 0 0 #000, 0 2px 8px rgba(0,0,0,0.25); }
+
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:1.2rem}
+.contact a{font:700 1.3rem var(--head);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  border-bottom:3px solid var(--amber);padding-bottom:.2rem;transition:color .2s,border-color .2s}
+.contact a:hover{color:var(--red);border-color:var(--red)}
+footer{text-align:center;color:var(--mute);font-size:.72rem;padding:2rem;border-top:1px solid var(--line)}
+
+.pit{margin-top:1.2rem;background:none;border:1px solid var(--line);color:var(--amber);font:500 .7rem var(--mono);
+  letter-spacing:.2em;text-transform:uppercase;padding:.45rem .9rem;cursor:pointer;transition:border-color .2s}
+.pit:hover{border-color:var(--amber)}
+.sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.sheet>div{overflow:hidden}
+.card.open .sheet{grid-template-rows:1fr}
+.sheet dl{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line);font-size:.85rem}
+.sheet dt{color:var(--amber);font-size:.65rem;letter-spacing:.22em}
+.sheet dd{margin:0 0 .9rem;color:var(--mute)}
+.telem{height:6px;background:var(--line)}
+.telem i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));transition:width .9s .2s}
+.card.open .telem i{width:var(--w)}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.85}
+
+#gears{position:fixed;right:1.2rem;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:.7rem}
+#gears a{font:700 1.1rem var(--head);width:34px;height:34px;display:grid;place-items:center;text-decoration:none;
+  border:1px solid var(--line);color:var(--mute);background:var(--panel);transition:.2s}
+#gears a.on{color:#111;background:var(--amber);border-color:var(--amber);box-shadow:0 0 14px var(--amber);transform:scale(1.15)}
+@media(max-width:820px){#gears{display:none}}
+
+.snd{width:40px;height:32px;border:1px solid #333;background:#17171a;border-radius:6px;cursor:pointer;color:#eee}
+ 
+/* light mode details */
+[data-theme="light"] 
+[data-theme="light"] #bar{top:5px;height:2px}
+[data-theme="light"] .logo,[data-theme="light"] .logo i{color:var(--amber)}
+[data-theme="light"] .rocker{background:#cfcfcf;border-color:#9b9b9b}
+[data-theme="light"] .rocker span{color:#111}
+[data-theme="light"] .tag{background:#cfcfca;border:1px solid #bcbcb6;border-left:3px solid #111;color:#44464a}
+[data-theme="light"] .tag b{color:#111}
+[data-theme="light"] h1 em{display:inline-block;background:var(--amber);color:#111;padding:0 .18em;line-height:1.15}
+[data-theme="light"] .btn{background:#111;color:var(--amber);box-shadow:0 5px 0 #000,0 14px 26px rgba(0,0,0,.25)}
+[data-theme="light"] .btn:hover{box-shadow:0 2px 0 #000,0 6px 16px rgba(0,0,0,.25)}
+
+@media(max-width:820px){
+  nav{padding:.8rem 1rem;gap:1rem}nav ul{gap:1rem}nav ul a{font-size:.65rem;letter-spacing:.1em}
+  #hero,.about{grid-template-columns:1fr}.gauge{order:-1;width:min(80%,320px)}
+  section{padding:4rem 1.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.85}
+
+
+
+
+
+
+
+
+
+ :root {
+    --carbon: #0d0e10;
+    --panel: #16181b;
+    --panel-light: #1e2124;
+    --aluminum: #c9cdd1;
+    --aluminum-dim: #6d7378;
+    --racing-red: #e63946;
+    --signal-green: #3ddc84;
+    --text-light: #eef1f3;
+    --text-dim: #8a9096;
+        --racing-red: #e63946;
+    --gauge-amber: #ffb703;
+    --signal-green: #3ddc84;
+    --text-light: #eef1f3;
+    --text-dim: #8a9096;
+
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background:
+      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.783) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 4px),
+      repeating-linear-gradient(-45deg, rgba(100, 41, 41, 0.927) 0px, rgba(0,0,0,0.3) 2px, transparent 2px, transparent 4px),
+      var(--carbon);
+    background-size: 6px 6px;
+    color: var(--text-light);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+  }
+  .redline-strip {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--racing-red), var(--gauge-amber), var(--racing-red));
+  }
+
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(180deg, #1a1c1f 0%, #0d0e10 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo .flag { font-size: 18px; }
+  .logo .accent { color: var(--racing-red); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.2s ease;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--racing-red);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--text-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(180deg, #1a1c1f 0%, #0d0e10 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  .section {
+    padding: 80px 48px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--racing-red);
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  .section-tag span { color: var(--gauge-amber); }
+
+
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--racing-red);
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  .section-tag span { color: var(--gauge-amber); }
+
+  h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  h2 .highlight { color: var(--racing-red); }
+
+  .section-note {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-bottom: 48px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .left-col { display: flex; flex-direction: column; gap: 28px; order: 1; }
+  .right-col { order: 2; }
+
+  /* shared panel look */
+  .panel-box {
+    background: var(--panel);
+    border: 1px solid rgba(185, 21, 21, 0.57);
+    border-radius: 6px;
+    padding: 28px;
+  }
+
+  .panel-header {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--aluminum);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-header .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--signal-green);
+    box-shadow: 0 0 6px var(--signal-green);
+    animation: blink-dot 1.6s ease-in-out infinite;
+  }
+  @keyframes blink-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: background 0.15s ease;
+    margin-bottom: 4px;
+  }
+  .channel:hover { background: var(--panel-light); }
+
+  .indicator {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--carbon);
+    border: 2px solid var(--aluminum-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  .channel:hover .indicator {
+    border-color: var(--gauge-amber);
+    box-shadow: 0 0 12px rgba(255,183,3,0.4);
+  }
+  .indicator svg { width: 16px; height: 16px; stroke: var(--text-dim); transition: stroke 0.2s ease; }
+  .channel:hover .indicator svg { stroke: var(--gauge-amber); }
+
+  .channel-text .label { font-size: 10px; letter-spacing: 1.5px; color: var(--text-dim); text-transform: uppercase; }
+  .channel-text .value { font-size: 13.5px; color: var(--text-light); margin-top: 2px; }
+
+  .status-plate {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(255,255,255,0.12);
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+  }
+  .status-plate .ok { color: var(--signal-green); }
+
+  /* WhatsApp QR block */
+  .qr-block { text-align: center; }
+  .qr-frame {
+    background: var(--carbon);
+    border: 2px solid var(--steel-edge, #2a2d31);
+    border-radius: 6px;
+    padding: 14px;
+    display: inline-block;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .qr-frame::before, .qr-frame::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    border-color: var(--gauge-amber);
+    border-style: solid;
+  }
+  .qr-frame::before { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+  .qr-frame::after { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+  .qr-frame img { display: block; width: 150px; height: 150px; border-radius: 2px; }
+
+  .qr-caption {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .qr-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .qr-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gauge-amber);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--gauge-amber);
+    padding-bottom: 2px;
+  }
+
+  /* CV placeholder */
+  .cv-slot {
+    border: 2px dashed rgba(185, 131, 12, 0.864);
+    border-radius: 6px;
+    padding: 28px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .cv-slot .cv-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--aluminum);
+    margin-bottom: 6px;
+  }
+  .cv-slot .cv-sub { font-size: 11px; }
+  .cv-slot { border-style: solid; }
+  .cv-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+  .cv-btn {
+    font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .5px;
+    text-transform: uppercase; text-decoration: none; padding: 11px 22px; border-radius: 3px;
+    border: 1px solid var(--aluminum-dim); color: var(--text-light); transition: all .15s ease;
+  }
+  .cv-btn:hover { border-color: var(--gauge-amber); color: var(--gauge-amber); }
+  .cv-btn.primary { background: var(--racing-red); border-color: var(--racing-red); color: #fff; }
+  .cv-btn.primary:hover { background: #d12c39; color: #fff; }
+  [data-theme="light"] .cv-btn.primary { color: #111; }
+  [data-theme="light"] .cv-btn.primary:hover { background: #e6bf00; color: #111; }
+
+  @media (max-width: 800px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .section { padding: 56px 24px 70px; }
+    h2 { font-size: 30px; }
+    .nav-links { display: none; }
+
+  }
+      /* ===== Day/Night mode additions ===== */
+
+      [data-theme="light"] {
+  --carbon: #d5d8db;
+  --panel: #c4c8cc;
+  --aluminum: #111111;
+  --aluminum-dim: #444444;
+  --text-light: #111111;
+  --text-dim: #444444;
+  --racing-red: #ffd400;
+}
+
+body { transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease; }
+
+[data-theme="light"] body {
+  color: var(--text-light);
+  background-color: var(--carbon);
+  background-image: none;
+}
+
+/* kerb strip: flat yellow/black blocks */
+[data-theme="light"] .redline-strip {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #ffd400 0 28px, #111 28px 56px);
+}
+
+/* nav stays black, so its text must go light */
+[data-theme="light"] .logo { color: #ffd400; }
+[data-theme="light"] .nav-links a { color: #c9cdd1; }
+[data-theme="light"] .nav-links a:hover { color: #ffd400; }
+
+/* name on a yellow highlighter strip */
+[data-theme="light"] h1 .highlight,
+[data-theme="light"] h2 .highlight {
+  background: #ffd400;
+  color: #111;
+  padding: 0 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* badges */
+[data-theme="light"] .vin-plate,
+[data-theme="light"] .section-tag {
+  border-color: rgba(0,0,0,0.2);
+  border-left-color: #111;
+}
+[data-theme="light"] .vin-plate span,
+[data-theme="light"] .section-tag span { color: #111; font-weight: 700; }
+
+[data-theme="light"] .spec-row { border-top-color: rgba(0,0,0,0.2); }
+
+[data-theme="light"] body {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.22) 0px, rgba(255,255,255,0.35) 2px, transparent 2px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(255,212,0,0.28) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 4px);
+  background-size: 6px 6px;
+}
+
+/* CTA */
+[data-theme="light"] .cta {
+  background: #111;
+  color: #ffd400;
+  box-shadow: 0 4px 0 #000, 0 8px 20px rgba(0,0,0,0.25);
+}
+[data-theme="light"] .cta:active { box-shadow: 0 0 0 #000, 0 2px 8px rgba(0,0,0,0.25); }
+
+/* gauge stays dark, its label must stay readable */
+[data-theme="light"] .rpm-label .unit { color: #c9cdd1; }
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+/* Headlight rocker switch */
+.mode-toggle {
+  position: absolute;
+  top: 25px;
+  right: 1250px;
+  width: 64px;
+  height: 30px;
+  background: linear-gradient(180deg, #26292d, #101214);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+}
+[data-theme="light"] .mode-toggle {
+  background: linear-gradient(180deg, #d8dbde, #c2c6ca);
+  border-color: rgba(0,0,0,0.15);
+}
+
+.mode-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 22px;
+  background: linear-gradient(180deg, #4a4f54, #2a2d31);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme="light"] .mode-knob {
+  transform: translateX(34px);
+  background: linear-gradient(180deg, var(--gauge-amber), #d99a02);
+}
+
+.mode-knob svg { width: 13px; height: 13px; }
+.mode-knob .icon-moon { stroke: var(--gauge-amber); display: block; }
+.mode-knob .icon-sun { stroke: #14161a; display: none; }
+[data-theme="light"] .mode-knob .icon-moon { display: none; }
+[data-theme="light"] .mode-knob .icon-sun { display: block; }
+
+.mode-labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  pointer-events: none;
+}
+.mode-labels span {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  opacity: 0.5;
+}
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="bg"></canvas>
+<div id="gears"></div>
+
+<nav>
+  <a class="logo" href="#hero">🇿🇦 MR SA <i>.</i></a>  
+  <button class="rocker" id="theme" aria-label="Toggle light and dark mode"><span>☾</span></button>
+  
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+ 
+<section id="hero">
+  <div>
+    <div class="tag">OPERATOR <b>#AM-2026</b> · CAPE TOWN, ZA</div>
+    <h1>Hi, my name is <em>Alpha Mkhize.</em></h1>
+    <p class="lede">I engineer backend systems the way a good mechanic tunes an engine: precise, load-tested, built to run under pressure. Welcome to my world!</p>
+    <div class="meta">
+      <div><small>STACK</small><strong>Java / Spring</strong></div>
+      <div><small>FOCUS</small><strong>SWE</strong></div>
+      <div><small>STATUS</small><strong id="status">Building</strong></div>
+    </div>
+    <a class="btn" href="#projects">Wanna know what I’m building?</a>
+  </div>
+  <div class="gauge" id="gaugeWrap" tabindex="0" role="img" aria-label="Tachometer. Press and hold to rev.">
+    <svg id="dial" viewBox="0 0 400 400"></svg>
+    <small>PRESS AND HOLD TO REV</small>
+  </div>
+</section>
+ 
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <p>Third-year BSc Computer Science student in Cape Town, originally from Jozini, KwaZulu-Natal.</p>
+    <p>Self-taught on the side: backend development, security fundamentals and infrastructure. Heading toward DevOps and systems-level engineering, with a long-term pull toward low-level and embedded work.</p>
+  </div>
+</section>
+ 
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill" data-level="8"><h3>Java / Spring Boot</h3><p>Daily driver</p><div class="lights"></div></div>
+    <div class="skill" data-level="7"><h3>Backend &amp; APIs</h3><p>Daily driver</p><div class="lights"></div></div>
+    <div class="skill" data-level="6"><h3>Security fundamentals</h3><p>Under the hood</p><div class="lights"></div></div>
+    <div class="skill" data-level="6"><h3>Infrastructure</h3><p>Under the hood</p><div class="lights"></div></div>
+    <div class="skill" data-level="4"><h3>DevOps</h3><p>In the garage</p><div class="lights"></div></div>
+    <div class="skill" data-level="3"><h3>Embedded / low-level</h3><p>Long-term build</p><div class="lights"></div></div>
+  </div>
+</section>
+
+
+ <!-- projects -->
+<section id="projects">
+  <div class="projects-tag">SHOWROOM <span>· FLOOR 01</span></div>
+  <h2>My <span class="highlight">Projects</span></h2>
+
+  <div class="showroom">
+
+    <!-- WelaCab -->
+    <div class="car-card">
+      <div class="trim-badge">Flagship</div>
+      <div class="car-header">
+        <div class="model-name">WelaCab</div>
+        <div class="model-tagline">WhatsApp-based ride-hailing for small towns and semi-rural areas underserved by existing platforms.</div>
+      </div>
+      <div class="car-body">
+        <div class="spec-list">
+          <div class="spec-item"><span class="k">Engine</span><span class="v">Java / Spring Boot</span></div>
+          <div class="spec-item"><span class="k">Chassis</span><span class="v">MySQL</span></div>
+          <div class="spec-item"><span class="k">Fuel System</span><span class="v">Twilio API</span></div>
+          <div class="spec-item"><span class="k">Build</span><span class="v">Rebuilt from scratch</span></div>
+        </div>
+        <div class="odo-block">
+          <div class="odometer">
+            <div class="odo-digit">0</div><div class="odo-digit">8</div><div class="odo-digit">0</div>
+          </div>
+          <div class="odo-label">Build Progress</div>
+        </div>
+      </div>
+      <div class="car-footer">
+        <div class="btn secondary" onclick="window.location.href='https://github.com/sbonga04/welacab'">Under the Hood</div>
+        <div class="btn primary">View Build Log</div>
+      </div>
+    </div>
+
+    <!-- Franchise POS -->
+    <div class="car-card">
+      <div class="trim-badge proto">Prototype</div>
+      <div class="car-header">
+        <div class="model-name">Franchise POS</div>
+        <div class="model-tagline">Point-of-sale system with a queue-based order pipeline, built from intuition without tutorials.</div>
+      </div>
+      <div class="car-body">
+        <div class="spec-list">
+          <div class="spec-item"><span class="k">Engine</span><span class="v">Java / Spring Boot</span></div>
+          <div class="spec-item"><span class="k">Drivetrain</span><span class="v">4-stage queue pipeline</span></div>
+          <div class="spec-item"><span class="k">Design</span><span class="v">Self-built, no tutorials</span></div>
+        </div>
+        <div class="odo-block">
+          <div class="odometer">
+            <div class="odo-digit">0</div><div class="odo-digit">6</div><div class="odo-digit">0</div>
+          </div>
+          <div class="odo-label">Build Progress</div>
+        </div>
+      </div>
+      <div class="car-footer">
+        <div class="btn secondary" onclick="window.location.href='https://github.com/sbonga04/franchise-pos'">View on GitHub</div>
+      </div>
+    </div>
+
+    <!-- Empty bay -->
+    <div class="garage-bay">
+      <div class="bay-label">Bay 03 · Reserved</div>
+      <div class="bay-sub">Next build in progress</div>
+    </div>
+
+  </div>
+</section>
+ 
+<section id="contact">
+  <h2>Let's <span class="highlight">Communicate </span></h2>
+  <div class="contact">
+    <!-- TODO: replace with your real email and links -->
+
+<section class="section">
+  <div class="section-tag">PIT LANE <span>· RADIO CHECK</span></div>
+  <p class="section-note">Reach me directly on any of these channels, or scan through on WhatsApp straight from your phone.</p>
+
+  <div class="contact-grid">
+
+    <!-- Direct channels -->
+    <div class="panel-box right-col">
+      <div class="panel-header"><span class="live-dot"></span>Direct Channels</div>
+
+      <a href="mailto:4323535@myuwc.ac.za" class="channel">
+        <div class="indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        </div>
+        <div class="channel-text">
+          <div class="label">Email</div>
+          <div class="value">4323535@myuwc.ac.za</div>
+        </div>
+      </a>
+
+      <a href="https://github.com/sbonga04" class="channel" target="_blank" rel="noopener">
+        <div class="indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div class="channel-text">
+          <div class="label">GitHub</div>
+          <div class="value">github.com/sbonga04</div>
+        </div>
+      </a>
+
+        <a href="https://linkedin.com/in/sbonga04" class="channel" target="_blank" rel="noopener">
+        <div class="indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div class="channel-text">
+          <div class="label">LinkedIn</div>
+          <div class = "value">/in/sbonga04</div>
+        </div>
+      </a>
+
+      <a href="#" class="channel">
+        <div class="indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M7.5 6.5c3-1 6-1 9 0M6 17.5c1 .5 2 .8 3 1l.7-1.4M18 17.5c-1 .5-2 .8-3 1l-.7-1.4M5 8.5C3.5 11 3 14 3.5 17c1.7 1.3 3.5 2 5.5 2.3M19 8.5c1.5 2.5 2 5.5 1.5 8.5-1.7 1.3-3.5 2-5.5 2.3"/></svg>
+        </div>
+        <div class="channel-text">
+          <div class="label">Discord</div>
+          <div class="value">alpha</div>
+        </div>
+      </a>
+
+      <a href="https://www.google.com/maps/place/Cape+Town,+South+Africa,university of the western cape" class="channel" target="_blank" rel="noopener noreferrer">
+        <div class="indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="channel-text">
+          <div class="label">Location</div>
+          <div class="value">Cape Town, ZA</div>
+        </div>
+      </a>
+
+      <div class="status-plate">
+        <span>SIGNAL STATUS</span>
+        <span class="ok">● ONLINE</span>
+      </div>
+    </div>
+
+    <!-- Left column: QR + CV -->
+    <div class="left-col">
+
+      <div class="panel-box qr-block">
+        <div class="qr-frame">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiCAIAAADS3EjhAAAFDElEQVR4nO3dMW4sNxBAQctwKkG38xl9PfsCThURNvo/NGe3Kh/N7GgfGGyD/Pj8+v4NKP2+/QDw+mQGOZlBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAY5mUHuj8nFf//1z696jkt8/fm5ct/zmzw/1eTas+6pnmjyJq1mkJMZ5GQGOZlBTmaQkxnkZAY5mUFOZpAbTYGcbU1UnE2mEybXnt9G9666GZGJ1/tunFnNICczyMkMcjKDnMwgJzPIyQxyMoOczCAXToGcdb+4P3GyYTKrcedExcTrfTesZpCTGeRkBjmZQU5mkJMZ5GQGOZlBTmaQW5sCeT1bu248cYeSd2M1g5zMICczyMkMcjKDnMwgJzPIyQxyMoOcKZD/4TwV0U1jTK7t9tXgv7OaQU5mkJMZ5GQGOZlBTmaQkxnkZAY5mUFubQrEPhM/3TmrsbW7yet9N6xmkJMZ5GQGOZlBTmaQkxnkZAY5mUFOZpALp0DunGyYmExF3HntljufqmM1g5zMICczyMkMcjKDnMwgJzPIyQxyMoPcx+fX9/YzPEZ35svWrhtbp9i8G6sZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeRGe4FszS5M3DlvMbnvnZ/orPu8E927sppBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQe4FT4Q5/5b/xNmUO905yXEnqxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5MITYSZ7VGztnHH2xB07zu58zxOT79XkL59ZzSAnM8jJDHIyg5zMICczyMkMcjKDnMwgt3YizBNPSNmabOje88TWySzdJEf3iaxmkJMZ5GQGOZlBTmaQkxnkZAY5mUFOZpBbOxFma85ja3aBnybv6onv2WoGOZlBTmaQkxnkZAY5mUFOZpCTGeRkBrnRiTDvNlGxdZ7IxJ3PvHU+ztZ9rWaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkAunQLb25Og88TSZLXfuyLI1E2M1g5zMICczyMkMcjKDnMwgJzPIyQxyMoNceCLM2daJMBNb992aPtnav2QyyXHnZJLVDHIyg5zMICczyMkMcjKDnMwgJzPIyQxya1MgT5zkmMwQdJMNZ0/cv2RrksOJMPBgMoOczCAnM8jJDHIyg5zMICczyMkMcqMTYd7NneeY3HntxNZ9O1YzyMkMcjKDnMwgJzPIyQxyMoOczCAnM8iN9gLZ2iui0+0FcvZ6cw9P/ETdM1vNICczyMkMcjKDnMwgJzPIyQxyMoOczCAXngjzxF/6J7oZkYmt/8K7/ffPrGaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkAunQM62pjHuNHnm7syXyX233LkHidUMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHJrUyD8NJmoeLepl8lf3nrPVjPIyQxyMoOczCAnM8jJDHIyg5zMICczyJkC+WWeOMnxxAmS7j13u5tYzSAnM8jJDHIyg5zMICczyMkMcjKDnMwgtzYF8sT5g7OtCYPOnfMWT/zmWM0gJzPIyQxyMoOczCAnM8jJDHIyg5zMIBdOgTxx7uHs/InO0wmTqYjJ3EP3l1/vE3WsZpCTGeRkBjmZQU5mkJMZ5GQGOZlBTmaQ+/j8+t5+BnhxVjPIyQxyMoOczCAnM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHIyg9y/QQ9TTtod+ekAAAAASUVORK5CYII=" alt="WhatsApp QR code">
+        </div>
+        <div class="qr-caption">Scan to Connect</div>
+        <div class="qr-sub">Pull up your phone, scan, and it opens straight into a WhatsApp chat with me, no need to type the number.</div>
+        <a href="https://wa.me/27766962057" class="qr-link">Or tap here on mobile →</a>
+      </div>
+
+      <div class="cv-slot">
+        <div class="cv-title">Spec Sheet (CV)</div>
+        <div class="cv-sub">One page. Everything under the hood.</div>
+        <div class="cv-actions">
+          <a class="cv-btn" href="Alpha-Mkhize-CV.pdf" target="_blank" rel="noopener">View</a>
+          <a class="cv-btn primary" href="Alpha-Mkhize-CV.pdf" download>Download</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  
+
+  const toggle = document.getElementById('modeToggle');
+
+  // Apply saved theme on load
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+
+  toggle.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const next = isLight ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  // ===== Page pager =====
+(function () {
+  const pages = [
+    ['index.html',    'Home'],
+    ['about.html',    'About'],
+    ['skills.html',   'Skills'],
+    ['projects.html', 'Projects'],
+    ['contact.html',  'Contact']
+  ];
+
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const i = pages.findIndex(p => p[0] === file);
+  if (i === -1) return;
+
+  const go = (n) => {
+    if (n < 0 || n >= pages.length) return;
+    document.documentElement.classList.add('leaving');
+    setTimeout(() => (location.href = pages[n][0]), 200);
+  };
+
+  // on-screen buttons
+  const pager = document.createElement('div');
+  pager.className = 'pager';
+  if (i > 0) pager.insertAdjacentHTML('beforeend', `<a href="${pages[i-1][0]}" class="prev">← ${pages[i-1][1]}</a>`);
+  if (i < pages.length - 1) pager.insertAdjacentHTML('beforeend', `<a href="${pages[i+1][0]}" class="next">${pages[i+1][1]} →</a>`);
+  document.body.appendChild(pager);
+  pager.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    go(a.classList.contains('next') ? i + 1 : i - 1);
+  });
+
+  // arrow keys (ignored while typing)
+  document.addEventListener('keydown', e => {
+    if (/input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') go(i + 1);
+    if (e.key === 'ArrowLeft') go(i - 1);
+  });
+
+  // swipe (horizontal only)
+  let sx = 0, sy = 0;
+  document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    go(dx < 0 ? i + 1 : i - 1);
+  }, { passive: true });
+})();
+</script>
+
+</body>
+  </div>
+  
+</section>
+<footer>© 2026 Alpha Mkhize · Mr SA</footer>
+ 
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+ 
+/* theme */
+const root = document.documentElement, tg = $('#theme');
+const setTheme = t => { root.dataset.theme = t; tg.firstElementChild.textContent = t === 'light' ? '☀' : '☾';
+  try { localStorage.setItem('theme', t) } catch (e) {} };
+try { setTheme(localStorage.getItem('theme') || 'dark') } catch (e) {}
+tg.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+ 
+/* scroll progress */
+const bar = $('#bar');
+const prog = () => bar.style.setProperty('--p', scrollY / Math.max(1, root.scrollHeight - innerHeight));
+addEventListener('scroll', prog, { passive: true }); prog();
+ 
+/* tachometer */
+const C = 200, ang = v => -135 + v * 27;
+const pt = (v, r) => { const a = (ang(v) - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)] };
+let s = '<circle class="face" cx="200" cy="200" r="186"/>';
+{ const [a, b] = pt(7, 168), [c, d] = pt(10, 168); s += `<path class="redzone" d="M${a} ${b}A168 168 0 0 1 ${c} ${d}"/>`; }
+for (let i = 0; i <= 20; i++) {
+  const v = i / 2, big = i % 2 === 0, [x1, y1] = pt(v, big ? 148 : 156), [x2, y2] = pt(v, 164);
+  s += `<line class="tick${big ? ' big' : ''}${v >= 7 ? ' red' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+}
+for (let n = 1; n <= 10; n++) { const [x, y] = pt(n, 126); s += `<text class="num${n >= 7 ? ' red' : ''}" x="${x}" y="${y}">${n}</text>`; }
+s += `<text id="rd" x="200" y="272">0.0</text><text class="unit" x="200" y="294">X1000 RPM</text>
+<g id="needle"><line x1="200" y1="226" x2="200" y2="64"/><circle cx="200" cy="200" r="10"/></g>`;
+$('#dial').innerHTML = s;
+ 
+const needle = $('#needle'), rd = $('#rd');
+let cur = 0, vel = 0, base = 0, idle = false;
+const draw = () => { needle.setAttribute('transform', `rotate(${ang(cur)} 200 200)`); rd.textContent = Math.max(0, cur).toFixed(1); };
+if (reduce) { cur = base = 0.8; draw(); }
+else {
+  const loop = t => {
+    const wobble = idle ? Math.sin(t / 90) * .05 + Math.sin(t / 37) * .04 : 0;
+    vel = (vel + (base + wobble - cur) * .09) * .82;
+    cur = Math.min(10.3, Math.max(0, cur + vel));
+    draw(); requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  base = 10;                                   // startup sweep, like a real dash
+  setTimeout(() => base = 1.2, 1100);
+  setTimeout(() => { base = 0.6; idle = true }, 1900);
+}
+const rev = on => { boost = on; if (idle) base = on ? 9.4 : 0.6; };
+const gw = $('#gaugeWrap');
+gw.addEventListener('pointerdown', () => rev(true));
+['pointerup', 'pointerleave', 'pointercancel'].forEach(e => gw.addEventListener(e, () => rev(false)));
+gw.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); rev(true) } });
+gw.addEventListener('keyup', () => rev(false));
+ 
+/* rotating status */
+const words = ['Building', 'Shipping', 'Learning'], st = $('#status');
+if (!reduce) { let i = 0; setInterval(() => { i = (i + 1) % words.length; st.textContent = words[i];
+  st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap'); }, 2600); }
+ 
+/* skill shift lights */
+document.querySelectorAll('.skill').forEach(el => {
+  const box = el.querySelector('.lights'), lvl = +el.dataset.level;
+  for (let i = 0; i < 10; i++) { const l = document.createElement('i');
+    l.style.setProperty('--c', i < 5 ? 'var(--green)' : i < 8 ? 'var(--amber)' : 'var(--red)'); box.appendChild(l); }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    [...box.children].slice(0, lvl).forEach((l, i) => setTimeout(() => l.classList.add('on'), reduce ? 0 : i * 90));
+  }, { threshold: .6 });
+  io.observe(el);
+});
+
+/* warp-speed road lights */
+const cv = $('#bg'), cx = cv.getContext('2d'), P = [];
+let W, H, boost = false, sy = scrollY, speed = 1;
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  W = innerWidth; H = innerHeight; };
+fit(); addEventListener('resize', fit);
+const mk = p => { p.a = Math.random() * 6.283; p.r = p.pr = Math.random() * .12 + .02;
+  p.s = .4 + Math.random() * 1.2; p.amber = Math.random() > .7; return p; };
+if (!reduce) for (let i = 0; i < 140; i++) { const p = mk({}); p.r = p.pr = Math.random(); P.push(p); }
+(function frame() {
+  const dark = root.dataset.theme !== 'light', sv = Math.abs(scrollY - sy); sy = scrollY;
+  speed += ((boost ? 6 : .3 + Math.min(sv, 40) * .05) - speed) * .06;
+  cx.clearRect(0, 0, W, H);
+  const vx = W / 2, vy = H * .42, R = Math.hypot(W, H) / 2;
+  cx.lineCap = 'round';
+  for (const p of P) {
+    p.pr = p.r; p.r += (.002 + p.r * .02) * p.s * speed;
+    if (p.r > 1.15) mk(p);
+    const c = Math.cos(p.a), s = Math.sin(p.a);
+    cx.strokeStyle = `rgba(${p.amber ? (dark ? '255,180,0' : '30,30,30') : (dark ? '230,57,70' : '200,29,43')},${Math.min(.45, p.r * .9)})`;
+    cx.lineWidth = 1 + p.r * 2.2;
+    cx.beginPath(); cx.moveTo(vx + c * p.pr * R, vy + s * p.pr * R);
+    cx.lineTo(vx + c * p.r * R, vy + s * p.r * R); cx.stroke();
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* pit sheets */
+document.querySelectorAll('.pit').forEach(b => b.onclick = () => {
+  const c = b.closest('.card'), o = c.classList.toggle('open');
+  b.setAttribute('aria-expanded', o); b.textContent = o ? 'Close sheet −' : 'Pit sheet +';
+});
+
+/* gear-shift nav */
+const G = ['hero', 'about', 'skills', 'projects', 'contact'], gb = $('#gears');
+gb.innerHTML = G.map((id, i) => `<a href="#${id}" aria-label="Go to ${id}">${i ? i : 'N'}</a>`).join('');
+const gl = [...gb.children];
+const gio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  gl.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  if (idle && !boost) { base = 8; setTimeout(() => base = 0.6, 200); }
+}), { rootMargin: '-45% 0px -45% 0px' });
+G.forEach(id => gio.observe($('#' + id)));
+
+/* engine sound (off by default) */
+let ac, o1, o2, gn, lp, sndOn = false;
+$('#snd').onclick = e => {
+  sndOn = !sndOn; e.currentTarget.textContent = sndOn ? '🔊' : '🔇'; e.currentTarget.setAttribute('aria-pressed', sndOn);
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    lp = ac.createBiquadFilter(); lp.type = 'lowpass';
+    gn = ac.createGain(); gn.gain.value = 0;
+    o1 = ac.createOscillator(); o2 = ac.createOscillator();
+    o1.type = o2.type = 'sawtooth'; o2.detune.value = 14;
+    o1.connect(lp); o2.connect(lp); lp.connect(gn); gn.connect(ac.destination);
+    o1.start(); o2.start();
+    setInterval(() => {
+      const t = ac.currentTime, f = 30 + cur * 10;
+      o1.frequency.setTargetAtTime(f, t, .05); o2.frequency.setTargetAtTime(f * 2, t, .05);
+      lp.frequency.setTargetAtTime(300 + cur * 140, t, .05);
+      gn.gain.setTargetAtTime(sndOn ? .03 + cur * .006 : 0, t, .1);
+    }, 40);
+  }
+  ac.resume();
+};
+</script>
+</body>
+</html>
+ 
+HAPPY TO HAVE YOU HERE!

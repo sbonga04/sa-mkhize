@@ -219,6 +219,44 @@
     border-radius: 2px;
     text-transform: uppercase;
   }
+
+  /* ===== both themes: layout + bigger cards ===== */
+.road { max-width: 860px; margin: 0 auto; }
+.road-line { left: 38px; }              /* centres the line on the gears */
+.stop { padding-bottom: 48px; }
+.stop-content {
+  max-width: none;                       /* fills the column, no empty right side */
+  padding: 30px 36px;
+}
+.stop-title { font-size: 26px; margin-bottom: 12px; }
+.stop-desc  { font-size: 14.5px; line-height: 1.8; }
+
+/* ===== light mode ===== */
+[data-theme="light"] .gear {
+  background: #111;
+  color: #ffd400;
+  border-color: #ffd400;
+  box-shadow: 0 0 0 6px var(--carbon);   /* no glow */
+}
+[data-theme="light"] .stop.current .gear {
+  border-color: #ffd400;
+  color: #ffd400;
+  animation: none;
+}
+
+[data-theme="light"] .stop-content {
+  background: #e3e5e7;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-left: 4px solid #111;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #111;
+}
+[data-theme="light"] .stop-location { color: #444; }
+[data-theme="light"] .stop-location .year { color: #111; font-weight: 700; }
+[data-theme="light"] .stop-desc { color: #333; }
+
+[data-theme="light"] .section-tag span { color: #111; font-weight: 700; }
+[data-theme="light"] .current-badge { background: #111; color: #ffd400; }
  
   @media (max-width: 700px) {
     .section { padding: 56px 24px 70px; }
@@ -304,9 +342,11 @@ body { transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.
 
 /* Headlight rocker switch */
 .mode-toggle {
-  position: absolute;
-  top: 25px;
-  right: 1250px;
+  position: relative;
+  top: auto;
+  right: auto;
+  margin-left: 24px;       /* gap after the logo */
+  margin-right: auto;      /* pushes the nav links to the far right */
   width: 64px;
   height: 30px;
   background: linear-gradient(180deg, #26292d, #101214);
@@ -316,7 +356,16 @@ body { transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.
   padding: 0;
   box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
   flex-shrink: 0;
+
+  
+
+  /* keep the rest of your existing properties as they are */
 }
+  .logo        { order: 0; }
+.mode-toggle { order: 1; margin-left: 24px; margin-right: auto; }
+.nav-links   { order: 2; }
+
+  
 [data-theme="light"] .mode-toggle {
   background: linear-gradient(180deg, #d8dbde, #c2c6ca);
   border-color: rgba(0,0,0,0.15);
